@@ -6,7 +6,7 @@ positions:
   filename: /tmp/positions.yaml
 
 clients:
-  - url: http://loki:3100/loki/api/v1/push
+  - url: https://loki.muki001.com/loki/api/v1/push
 
 scrape_configs:
   - job_name: docker
@@ -19,14 +19,29 @@ scrape_configs:
           job: docker
           __path__: /var/lib/docker/containers/*/*.log
 
-  - job_name: nginx
+  - job_name: nginx_access
     static_configs:
       - targets:
           - localhost
         labels:
-          job: nginx
-          __path__: /logs/nginx/*/*.log
+          job: nginx_access
+          __path__: /var/log/nginx/access.log
 
+  - job_name: nginx_error
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: nginx_error
+          __path__: /var/log/nginx/error.log
+        
+  - job_name: logger
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: logger
+          __path__: /var/log/nginx/*/*.log
   # - job_name: laravel
   #   static_configs:
   #     - targets:

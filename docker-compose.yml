@@ -5,16 +5,16 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - ./prometheus_data:/prometheus
-    ports:
-      - "9090:9090"
+    # ports:
+    #   - "9090:9090"
     networks:
       - internal-net
       - external-net
     deploy:
       resources:
         limits:
-          memory: 200M
-          cpus: "0.1"
+          memory: 300M
+          cpus: "0.15"
         reservations:
           memory: 50M
           cpus: "0.05"
@@ -24,8 +24,8 @@ services:
     container_name: grafana-image-renderer
     environment:
       BROWSER_TZ: Asia/Taipei
-    ports:
-      - "8081:8081"
+    # ports:
+    #   - "8081:8081"
     networks:
       - internal-net
     deploy:
@@ -47,16 +47,17 @@ services:
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
       - /sys/fs/cgroup:/sys/fs/cgroup:ro
-    ports:
-      - "9092:8080"
+    # ports:
+    #   - "9092:8080"
     networks:
+      - external-net
       - internal-net
     restart: always
     deploy:
       resources:
         limits:
-          memory: 150M
-          cpus: "0.05"
+          memory: 1024M
+          cpus: "0.5"
         reservations:
           memory: 50M
           cpus: "0.02"
@@ -66,22 +67,27 @@ services:
     container_name: grafana
     volumes:
       - ./grafana_data:/var/lib/grafana
-      - ./loki-dashboard.json:/etc/grafana/provisioning/dashboards/loki-dashboard.json
     environment:
       GF_SECURITY_ADMIN_PASSWORD: muki!2#4%6PWD
       GF_RENDERING_SERVER_URL: http://grafana-image-renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_SERVER_ROOT_URL: http://grafana.muki001.com/
+      GF_SERVER_DOMAIN: grafana.muki001.com
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
+      GF_SERVER_ENABLE_GZIP: "true"
     ports:
-      - "3000:3000"
+      - "9093:3000"
     networks:
       - internal-net
+      - external-net
     depends_on:
       - prometheus
       - grafana-image-renderer
     deploy:
       resources:
         limits:
-          memory: 200M
-          cpus: "0.1"
+          memory: 300M
+          cpus: "0.15"
         reservations:
           memory: 75M
           cpus: "0.05"
@@ -94,8 +100,9 @@ services:
       - ./loki-config.yml:/etc/loki/loki-config.yml
       - ./loki_data:/loki
       - ./loki_wal:/wal
+      - /etc/letsencrypt/live/loki.muki001.com:/etc/loki/certs:ro  # 載入 Certbot 證書目錄
     ports:
-      - "3100:3100"
+      - "9094:3100"
     networks:
       - internal-net
       - external-net
@@ -117,7 +124,6 @@ services:
       - /var/log:/var/log
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
       - /var/run/docker.sock:/var/run/docker.sock
-      - /var/log/docker:/logs
     networks:
       - internal-net
     depends_on:
@@ -125,10 +131,10 @@ services:
     deploy:
       resources:
         limits:
-          memory: 150M
-          cpus: "0.1"
+          memory: 300M
+          cpus: "0.2"
         reservations:
-          memory: 40M
+          memory: 100M
           cpus: "0.05"
 
 networks:
