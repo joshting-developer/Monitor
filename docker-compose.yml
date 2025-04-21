@@ -109,11 +109,11 @@ services:
     deploy:
       resources:
         limits:
-          memory: 512M
-          cpus: "0.2"
+          memory: 2048M
+          cpus: "1"
         reservations:
-          memory: 50M
-          cpus: "0.05"
+          memory: 200M
+          cpus: "0.1"
 
   promtail:
     image: grafana/promtail:2.9.2
