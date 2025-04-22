@@ -13,39 +13,38 @@ scrape_configs:
     pipeline_stages:
       - docker: {}
     static_configs:
-      - targets:
-          - localhost
+      - targets: [localhost]
         labels:
           job: docker
           __path__: /var/lib/docker/containers/*/*.log
 
   - job_name: nginx_access
     static_configs:
-      - targets:
-          - localhost
+      - targets: [localhost]
         labels:
-          job: nginx_access
+          job: nginx
+          log_type: access
           __path__: /var/log/nginx/access.log
 
   - job_name: nginx_error
     static_configs:
-      - targets:
-          - localhost
+      - targets: [localhost]
         labels:
-          job: nginx_error
+          job: nginx
+          log_type: error
           __path__: /var/log/nginx/error.log
-        
-  - job_name: logger
+
+  - job_name: nginx_vhost
     static_configs:
-      - targets:
-          - localhost
+      - targets: [localhost]
         labels:
-          job: logger
+          job: nginx
+          log_type: vhost
           __path__: /var/log/nginx/*/*.log
-  # - job_name: laravel
-  #   static_configs:
-  #     - targets:
-  #         - localhost
-  #       labels:
-  #         job: laravel
-  #         __path__: /logs/laravel/*.log
+
+  - job_name: laravel
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: laravel
+          __path__: /logs/laravel/*.log
