@@ -132,6 +132,9 @@ services:
     depends_on:
       - loki
     deploy:
+      placement:
+        constraints:
+          - node.hostname == mukicloud-System-Product-Name  # 限定只跑在這台機器上
       resources:
         limits:
           memory: 300M
