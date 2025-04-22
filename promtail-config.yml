@@ -18,8 +18,7 @@ scrape_configs:
           job: docker
           __path__: /var/lib/docker/containers/*/*.log
     relabel_configs:
-      - source_labels: ['__address__']
-        target_label: host
+      - target_label: host
         replacement: ${HOSTNAME}
 
   - job_name: nginx_access
@@ -30,8 +29,7 @@ scrape_configs:
           log_type: access
           __path__: /var/log/nginx/access.log
     relabel_configs:
-      - source_labels: ['__address__']
-        target_label: host
+      - target_label: host
         replacement: ${HOSTNAME}
 
   - job_name: nginx_error
@@ -42,8 +40,7 @@ scrape_configs:
           log_type: error
           __path__: /var/log/nginx/error.log
     relabel_configs:
-      - source_labels: ['__address__']
-        target_label: host
+      - target_label: host
         replacement: ${HOSTNAME}
 
   - job_name: nginx_vhost
@@ -54,14 +51,5 @@ scrape_configs:
           log_type: vhost
           __path__: /var/log/nginx/*/*.log
     relabel_configs:
-      - source_labels: ['__address__']
-        target_label: host
+      - target_label: host
         replacement: ${HOSTNAME}
-      
-
-  # - job_name: laravel
-  #   static_configs:
-  #     - targets: [localhost]
-  #       labels:
-  #         job: laravel
-  #         __path__: /logs/laravel/*.log
