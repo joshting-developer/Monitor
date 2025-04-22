@@ -3,7 +3,7 @@ auth_enabled: false
 server:
   http_listen_port: 3100
   grpc_listen_port: 9095
-  http_server_read_timeout: 5s
+  http_server_read_timeout: 5m
   http_server_write_timeout: 10s
 
 common:
@@ -41,11 +41,17 @@ storage_config:
 limits_config:
   enforce_metric_name: false
   reject_old_samples: true
-  reject_old_samples_max_age: 168h
+  reject_old_samples_max_age: 720h          # ← 可接受的 log 時間戳（30 天內）
+  max_query_lookback: 720h                  # ← Grafana 可查詢範圍
+  max_query_length: 720h                    # ← 單次查詢最大時長
+  ingestion_rate_mb: 64
+  ingestion_burst_size_mb: 128
+  max_streams_per_user: 50000
+  max_entries_limit_per_query: 5000
 
 chunk_store_config:
-  max_look_back_period: 0s
+  max_look_back_period: 720h                # ← 可查詢的 chunk 時間區間
 
 table_manager:
   retention_deletes_enabled: true
-  retention_period: 168h
+  retention_period: 720h                    # ← 實際資料保留時間（30 天）
