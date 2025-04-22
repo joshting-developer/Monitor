@@ -122,9 +122,11 @@ services:
     volumes:
       - ./promtail-config.yml:/etc/promtail/promtail-config.yml
       - /var/log:/var/log
-      - ./positions.yaml:/tmp/positions.yaml
+      - ./tmp:/tmp
       - /var/lib/docker/containers:/var/lib/docker/containers:ro
       - /var/run/docker.sock:/var/run/docker.sock
+    env_file:
+      - .env
     networks:
       - internal-net
     depends_on:

@@ -3,3 +3,5 @@ prometheus_data
 loki_data
 loki_wal
 logs
+tmp
+.env
