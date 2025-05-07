@@ -1,5 +1,7 @@
 # README
 
+- https://grafana.muki001.com/?orgId=1
+
 ## 結構
 ### 儀錶板
 - Grafana - port:9093
