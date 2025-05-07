@@ -11,12 +11,12 @@ clients:
 scrape_configs:
   - job_name: docker
     pipeline_stages:
-      - docker: {}  # 解析 JSON 格式的 container log，會擷取其中的 "time"
+      - docker: {}
       - timestamp:
-          source: time         # docker pipeline stage 會產生一個 "time" 欄位
-          format: RFC3339Nano  # Docker log 的 timestamp 格式
+          source: time
+          format: RFC3339Nano
       - drop:
-          older_than: 720h     # 丟掉超過 30 天前的 log
+          older_than: 720h  # 丟掉 30 天前的 log
     static_configs:
       - targets: [localhost]
         labels:
