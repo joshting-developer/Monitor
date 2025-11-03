@@ -1,8 +1,5 @@
 # 🧭 效能與 Log 紀錄監控系統
 
-> **系統網址**：🔗 [https://grafana.muki001.com](https://grafana.muki001.com)
-> **帳號密碼**：請至 Discord →「伺服器相關處理」→「討論串」查看
-
 ---
 
 ## 📘 系統架構概覽
@@ -15,7 +12,7 @@
  ├─ promtail：發送 Log → Loki
  └─ cadvisor：提供容器資源 → Prometheus
 
-中央監控主機（grafana.muki001.com）
+中央監控主機
  ├─ grafana：可視化儀表板
  ├─ grafana-image-renderer：報表圖片渲染
  ├─ prometheus：接收 Metrics（CPU、RAM、容器狀態）
@@ -131,7 +128,7 @@ graph TD
     C1[cAdvisor\n提供 Metrics → Prometheus]
   end
 
-  subgraph Monitor Server (grafana.muki001.com)
+  subgraph Monitor Server
     G1[Grafana\n顯示圖表 / Log]
     R1[Grafana Image Renderer\n渲染圖表]
     L1[Loki\n儲存 Log]
